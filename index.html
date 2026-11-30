@@ -211,7 +211,6 @@ body.locked{overflow:hidden;height:100dvh}
 <main id="content" class="hidden">
   <div class="card letter reveal">
     <div class="tape"></div>
-    <span class="doodle" style="top:14px;right:18px">✨</span>
     <span class="doodle" style="bottom:16px;left:18px">🌼</span>
     <p class="hi" id="hi"></p>
     <div id="letterBody"></div>
@@ -257,9 +256,9 @@ const AYAR = {
 
   // Mektup: her satır ayrı paragraf
   mektup: [
-    "Seni çok kırdım, biliyorum. Olanların hepsinde sadece kendimi düşündüm, seni düşünmedim. Bunun için gerçekten çok pişmanım. Özür dilerim.",
-    "Biz birlikte nice zorluğu aştık, bunu da aşacağız. Bundan sonra her şey çok güzel olacak, bana güvenebilirsin. Söz veriyorum, başaracağız.",
-    "Seni çok ama çok seviyorum. Kocamaan öpüyorum 💛",
+    "seni cok kırdım sadece kendime gore dusundum tüm olayları pişmanım özür dilerim",
+    "herşey mükemmel olucak güvene bilirsin bana cok seviyorum seni her türlü zorlugu aştık başarıcaz söz veriyorum",
+    "optum kocamaan",
   ],
 
   baslangic: "",                 // birlikte olduğunuz ilk gün (YYYY-AA-GG) — boşsa sayaç gizlenir
@@ -408,7 +407,7 @@ $('music').addEventListener('click', () => {
 
 /* ---------- efektler ---------- */
 function burst(x, y, count){
-  const em = ['💛','🌼','💕','✨','🤍'];
+  const em = ['💛','🌼','💕','🤍'];
   for (let i = 0; i < count; i++){
     const e = document.createElement('div'); e.className = 'burst'; e.textContent = em[i % em.length];
     const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 110;
