@@ -25,6 +25,13 @@ body{
     var(--cream);
   background-attachment:fixed;
 }
+#bg{position:fixed;inset:-20px;z-index:0;background:center/cover no-repeat;filter:blur(3px) saturate(1.05);opacity:0;transition:opacity 1.2s}
+#bg.ok{opacity:1}
+#veil{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,236,.35),rgba(255,246,236,.55) 60%,rgba(255,246,236,.7))}
+.bubble,.card{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card{background:rgba(255,253,249,.9)}
+#scene,#content{position:relative;z-index:1}
 body.locked{overflow:hidden;height:100dvh}
 .hand{font-family:'Caveat',cursive}
 
@@ -143,6 +150,7 @@ body.locked{overflow:hidden;height:100dvh}
 </style>
 </head>
 <body class="locked">
+<div id="bg"></div><div id="veil"></div>
 
 <!-- ================= SAHNE ================= -->
 <section id="scene">
@@ -259,7 +267,10 @@ const AYAR = {
   // Fotoğraf dosyalarını index.html ile aynı klasöre koy
   fotograflar: [],
 
-  muzik: "",            // yoksa müzik butonu hiç çıkmaz
+  muzik: "",
+
+  // Arka plan fotoğrafı: dosyayı index.html ile aynı yere "arka.jpg" adıyla yükle
+  arkaPlan: ["arka.jpeg", "arka.jpg", "arka.png", "arka.jpg.jpeg", "arka.jpeg.jpeg"],
 };
 /* ===================================================================== */
 
@@ -415,6 +426,13 @@ function petalFall(){
   document.body.appendChild(e); setTimeout(() => e.remove(), 13500);
 }
 if (!AYAR.fotograflar.length) $('photoCard').remove();
+(function tryBg(list){
+  if (!list.length) return;
+  const src = list[0], bgImg = new Image();
+  bgImg.onload = () => { $('bg').style.backgroundImage = `url("${src}")`; $('bg').classList.add('ok'); };
+  bgImg.onerror = () => tryBg(list.slice(1));
+  bgImg.src = src;
+})([].concat(AYAR.arkaPlan || []));
 </script>
 </body>
 </html>
